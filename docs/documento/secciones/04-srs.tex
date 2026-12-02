@@ -1987,3 +1987,72 @@ HU-04; CU-01, CU-09). Elaboración propia}{docs/04-requisitos/wireframes.py}
 
 \figura{figuras/wireframe-w06.png}{width=0.9\linewidth}{4.10}{Wireframe W-06: órdenes abiertas, cobro y
 entrega (HU-20 a HU-23; CU-04, CU-13). Elaboración propia}{docs/04-requisitos/wireframes.py}
+
+\subsection*{Casos de prueba en papel}\label{casos-de-prueba-en-papel}
+\addcontentsline{toc}{subsection}{Casos de prueba en papel}
+
+Esta subsección agrega casos de prueba de caja negra para los requisitos funcionales Must sin caso (RF-01, RF-02.1 y RF-03.1), para sus variantes RF-02.2 y RF-02.3 (enlace tras la entrega y envío por SMS) y para los Should o Could que no tenían ninguno (RF-03.2, RF-08.1, RF-08.2, RF-08.3, RF-09 y RF-11). Los requisitos no funcionales RNF-01 a RNF-14 tienen su caso en la tabla siguiente, salvo RNF-07: no es un requisito, sino una restricción que se trasladó a 4.3.2, y su identificador no se reutiliza.
+
+La numeración continúa desde CPA-51. Los datos son ficticios (RNF-05). Cuando una regla no está definida en el documento, el caso indica el dato pendiente con su número H-xx y no lo supone; esos huecos se listan al final de la subsección. En los casos de RNF, la columna de regla indica la característica de ISO/IEC 25010:2023 y el tipo de prueba.
+
+{\small
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.07}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.24}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.13}}@{}}
+\toprule\noalign{}
+\textbf{ID} & \textbf{Regla y técnica} & \textbf{Precondiciones y datos} & \textbf{Pasos} & \textbf{Resultado esperado} & \textbf{Trazabilidad} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CPA-51 & RF-01 · partición válida: rol Gerente & Usuario ficticio con rol Gerente, dado de alta por el Gerente (HU-27). & Iniciar sesión con usuario y contraseña del Gerente. & Se autentica; se muestran solo los menús del rol Gerente, incluido el panel de órdenes y bahías (RF-11). & RF-01, HU-27 \\
+CPA-52 & RF-01 · partición válida: rol Recepcionista & Usuario ficticio con rol Recepcionista. & Iniciar sesión y revisar los menús disponibles. & Se autentica; se muestran los menús de recepción y de agenda de citas (RF-04, RF-09). & RF-01, HU-27 \\
+CPA-53 & RF-01 · partición válida: rol Jefe de Mecánicos & Usuario ficticio con rol Jefe de Mecánicos. & Iniciar sesión en la tableta y revisar los menús disponibles. & Se autentica; se muestran los menús de asignación de bahías y mecánicos (RF-05) y de diagnóstico (HU-09). & RF-01, HU-27 \\
+CPA-54 & RF-01 · partición válida: rol Encargado de Almacén & Usuario ficticio con rol Encargado de Almacén. & Iniciar sesión y revisar los menús disponibles. & Se autentica; se muestran los menús de almacén: proveedores, costos y compras (RF-08.2, RF-08.3). Las reglas de contraseña se confirman con H-03. & RF-01, HU-27 \\
+CPA-55 & RF-01 · partición inválida: contraseña incorrecta & Usuario ficticio existente con rol Gerente. & Iniciar sesión con ese usuario y una contraseña distinta a la registrada. & No se concede acceso ni se muestra ningún menú. El mensaje de error (H-01) y el bloqueo por intentos fallidos (H-02) no están definidos. & RF-01, RNF-05, HU-27 \\
+CPA-56 & RF-01 · partición inválida: usuario inexistente & Usuario ficticio que no está dado de alta. & Iniciar sesión con ese usuario y cualquier contraseña. & No se concede acceso ni se muestra ningún menú. El mensaje de error depende de H-01. & RF-01, HU-27 \\
+CPA-57 & RF-01 · prueba de permisos: función fuera del rol & Sesión iniciada como Recepcionista. & Intentar abrir una ruta protegida: reportes gerenciales. & Se deniega el acceso y se muestra la pantalla de error por permisos insuficientes. La matriz de permisos por rol no está en el documento (H-04). & RF-01, RF-11, HU-27, HU-29 \\
+CPA-58 & RF-02.1 · partición válida: consulta con enlace válido & Orden abierta en el taller; enlace enviado por correo ficticio. & Abrir el enlace desde un celular, sin instalar aplicaciones, mientras el vehículo está en el taller. & Se muestra el estado de la orden y el progreso del vehículo; no se pide registro ni contraseña. La duración del enlace en casos no previstos depende de H-06. & RF-02.1, RN-01, HU-02, HU-28 \\
+CPA-59 & RF-02.1 · flujo válido de autorización de cotización & Cotización emitida dentro de sus 5 días naturales de vigencia (RN-11); código 2FA vigente enviado al correo de prueba. & Presionar «Autorizar», capturar el código 2FA vigente y confirmar. & Se guardan IP, fecha y hora UTC, identificador de la orden, monto final y huella SHA-256; la orden cambia a «Autorizada» y se avisa al mecánico responsable. & RF-02.1, RF-06, RN-02, RNF-04, HU-02, HU-14 \\
+CPA-60 & RF-02.1 · envío por correo: flujo válido & Orden con cotización emitida; correo de prueba en dominio ficticio. & Disparar el aviso de cotización y abrir el correo recibido desde un celular. & El correo contiene el enlace; al abrirlo se muestra la cotización con mano de obra y refacciones, sin registro. & RF-02.1, RF-06, RNF-12, HU-02 \\
+CPA-61 & RF-02.3 · envío por SMS (Could; solo si está habilitado) & Orden con cotización emitida; teléfono ficticio de prueba. & Enviar el enlace por SMS al número de prueba y abrirlo desde un celular. & Se recibe el SMS con el enlace y el enlace se comporta igual que en CPA-60. Cuándo se habilita el SMS y con qué proveedor depende de H-07. & RF-02.3, RF-02.1, RNF-12, HU-02 \\
+CPA-62 & RF-02.2 · enlace después de la entrega: partición & Orden entregada y saldada; enlace obtenido durante la estancia. & Abrir el enlace después de registrar la entrega con saldo en cero. & El enlace queda expirado y no muestra la cotización ni el estado. El mensaje que ve el cliente depende de H-05. & RF-02.2, RN-01, HU-02, HU-23 \\
+CPA-63 & RF-02.2 · límite del saldo: \$0.01 y \$0.00 & Orden con saldo pendiente de \$0.01 y enlace activo. & 1) Abrir el enlace con saldo de \$0.01. 2) Saldar la orden a \$0.00, registrar la entrega y abrir el mismo enlace. & Con \$0.01 pendiente el enlace sigue activo y la entrega queda bloqueada (RF-10). Con saldo en cero y entregado, el enlace expira. & RF-02.2, RF-10, RN-10, RN-01, HU-21, HU-23 \\
+CPA-64 & RF-03.1 · registro de cliente y vehículo: partición válida & Cliente y vehículo ficticios que no existen; tipo de vehículo autorizado (RN-07). El formato de placas y VIN depende de H-08 y H-09. & Capturar nombre, teléfono, correo, placas, marca, modelo, año y VIN; guardar. & Se crea un registro de cliente y uno de vehículo con los datos capturados; ambos aparecen en la búsqueda. & RF-03.1, RN-07, HU-05, HU-06 \\
+CPA-65 & RF-03.1 · búsqueda por placas o teléfono: partición & Registro del caso CPA-64. & Escribir en el buscador los primeros caracteres de la placa y, luego, un teléfono que no existe. & La lista se actualiza con cada carácter y muestra solo las coincidencias; sin coincidencias, la lista queda vacía. & RF-03.1, HU-05 \\
+CPA-66 & RF-03.1 · actualización de datos & Registro del caso CPA-64. & Cambiar la marca y el año del vehículo; guardar; volver a abrir el expediente. & Se muestran los datos actualizados y no se crea un registro nuevo (0 duplicados). Los campos editables y el historial de cambios dependen de H-11. & RF-03.1, HU-05 \\
+CPA-67 & RF-03.1 · VIN vacío: partición válida (campo opcional) & Vehículo sin VIN. & Guardar el registro dejando el VIN en blanco. & Se guarda sin error y el VIN queda vacío. & RF-03.1, HU-06 \\
+CPA-68 & RF-03.1 · placa duplicada & Vehículo ya registrado con la placa ficticia TST-001-A. & Intentar registrar otro vehículo con esa misma placa. & Pendiente de H-10: el documento no define si el alta se rechaza ni qué mensaje se muestra. & RF-03.1, RN-07, HU-06 \\
+CPA-69 & RF-03.2 · historial de servicios (Should) & Vehículo con una orden cerrada que tiene fotografías de recepción, diagnóstico y garantía de 30 días en mano de obra. & Consultar el historial del vehículo. & Se muestra cada servicio con sus fotografías, sus diagnósticos y la garantía de 30 días en mano de obra (RN-13). & RF-03.2, RN-12, RN-13, HU-23, HU-24 \\
+CPA-70 & RF-08.1 · solicitud de piezas desde la orden (Should) & Orden abierta con diagnóstico; jefe de mecánicos con sesión iniciada. & Solicitar al almacén una pieza ficticia desde la orden. & La solicitud queda vinculada al folio de la orden de servicio. & RF-08.1, HU-10, HU-19 \\
+CPA-71 & RF-08.2 · directorio de proveedores y costos (Should) & Proveedor ficticio con teléfono ficticio; pieza solicitada en CPA-70. & Registrar el proveedor; registrar el costo y la fecha de llegada de la pieza. & El proveedor queda en el directorio; el costo y la fecha de llegada quedan guardados en la pieza. & RF-08.2, HU-17, HU-18 \\
+CPA-72 & RF-08.3 · ticket e historial de compras (Could) & Compra del caso CPA-71 asociada a una orden. & Emitir el ticket de la compra y consultar el historial de compras de la orden. & Se emite un ticket asociado a la orden y la compra aparece en su historial. El formato del ticket depende de H-12. & RF-08.3, HU-18 \\
+CPA-73 & RF-09 · cita web pendiente (Should) & Solicitud de cita en línea recibida para un día y una bahía. & Consultar la agenda del día y de la bahía sin confirmar la cita. & La cita aparece como «Pendiente» y no queda confirmada hasta que la recepcionista la confirma (RN-08). & RF-09, RN-08, HU-03, HU-04 \\
+CPA-74 & RF-11 · panel del gerente (Should) & Dos órdenes abiertas, una de ellas con bahía asignada, y pagos registrados. & Iniciar sesión como Gerente y abrir el panel. & Se muestran las órdenes abiertas con su estado, la ocupación de las 4 bahías, los tiempos de estancia y los ingresos acumulados. & RF-11, RF-01, HU-29 \\
+\end{longtable}
+}
+}
+
+\paragraph{Huecos detectados al redactar los casos.}
+
+Lista de datos que el documento no define. Ninguno se resolvió en esta subsección.
+
+\begin{itemize}
+\item \textbf{H-01.} Mensaje de error ante contraseña incorrecta o usuario inexistente. HU-27 solo define el caso válido (CPA-55, CPA-56).
+\item \textbf{H-02.} Número de intentos fallidos que bloquean la cuenta y duración del bloqueo (CPA-55).
+\item \textbf{H-03.} Requisitos de la contraseña: «credenciales seguras» (RF-01) no define longitud ni complejidad (CPA-51 a CPA-54).
+\item \textbf{H-04.} HU-27 remite a «4.8 (control de acceso por rol)», pero el documento no tiene las secciones 4.8 ni 4.9 (sus figuras están en 4.10) ni una matriz de permisos por rol (CPA-57).
+\item \textbf{H-05.} Mensaje o pantalla que ve el cliente al abrir un enlace expirado. RN-01 no lo define (CPA-62).
+\item \textbf{H-06.} Duración del enlace si la orden se cancela o no llega a entregarse. RN-01 solo define la expiración al entregar y saldar (CPA-58).
+\item \textbf{H-07.} Cuándo se habilita el envío por SMS (HU-02 lo condiciona a RF-02.3) y qué proveedor y plazo de envío tiene (CPA-61).
+\item \textbf{H-08.} Formato del VIN: longitud y caracteres válidos (CPA-64, CPA-67).
+\item \textbf{H-09.} Formato de las placas. RN-07 clasifica el tipo de vehículo, pero no define el patrón de la placa (CPA-64).
+\item \textbf{H-10.} Placa duplicada: el documento no define si el alta se rechaza, qué mensaje se muestra ni si el caso cambia cuando es el mismo cliente (CPA-68).
+\item \textbf{H-11.} Campos actualizables de cliente y vehículo, y si se guarda historial de cambios (CPA-66).
+\item \textbf{H-12.} Formato y contenido del ticket de compra (RF-08.3 y HU-18) (CPA-72).
+\end{itemize}
