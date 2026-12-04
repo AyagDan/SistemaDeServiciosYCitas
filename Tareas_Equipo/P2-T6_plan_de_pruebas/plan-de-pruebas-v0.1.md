@@ -78,7 +78,7 @@ GitHub e informe de cierre al final del release.
 
 ## 10. Casos de prueba de caja negra
 
-Los casos siguen la numeración de la sección 4.5 del Documento de Ingeniería, que llega hasta CPA-34. Cada par
+Los casos siguen la numeración de la subsección «Casos de prueba en papel» del Documento de Ingeniería, que llega hasta CPA-59. Cada par
 prueba los dos lados de un mismo límite.
 
 | ID | Regla y técnica | Precondiciones y datos | Pasos | Resultado esperado | Trazabilidad |
@@ -99,6 +99,16 @@ prueba los dos lados de un mismo límite.
 | CPA-48 | RN-07 · particiones del tipo de vehículo | Alta de un vehículo | Abrir el selector de tipo | Solo aparecen Automóvil, Motocicleta y Camioneta | RF-03.1, HU-06 |
 | CPA-49 | RN-10 · saldo mínimo pendiente | Orden de un cliente particular con saldo de $0.01 | Registrar la entrega | Se bloquea la entrega y se muestra el saldo | RF-10, HU-21 |
 | CPA-50 | RN-10 · saldo en cero | Misma orden con saldo de $0.00 | Registrar la entrega | Se registra la entrega y se cierra la orden | RF-10, HU-21, HU-23 |
+| CPA-51 | RF-01 · partición válida: credenciales de cada rol | Un usuario ficticio por rol (Gerente, Recepcionista, Jefe de Mecánicos y Encargado de Almacén), dado de alta por el Gerente (HU-27). Reglas de contraseña pendientes (H-03). | Iniciar sesión con las credenciales de cada rol y revisar los menús. | Se autentica cada rol y se muestran solo los menús que le corresponden. | RF-01, HU-27 |
+| CPA-52 | RF-01 · partición inválida: contraseña incorrecta | Usuario ficticio existente con rol Gerente. | Iniciar sesión con ese usuario y una contraseña distinta a la registrada. | No se concede acceso ni se muestra ningún menú. El mensaje de error (H-01) y el bloqueo por intentos fallidos (H-02) no están definidos. | RF-01, RNF-05, HU-27 |
+| CPA-53 | RF-01 · partición inválida: usuario inexistente | Usuario ficticio que no está dado de alta. | Iniciar sesión con ese usuario y cualquier contraseña. | No se concede acceso ni se muestra ningún menú. El mensaje de error depende de H-01. | RF-01, HU-27 |
+| CPA-54 | RF-01 · prueba de permisos: función fuera del rol | Sesión iniciada como Recepcionista. | Intentar abrir una ruta protegida: reportes gerenciales. | Se deniega el acceso y se muestra la pantalla de error por permisos insuficientes. La matriz de permisos por rol no está en el documento (H-04). | RF-01, RF-11, HU-27, HU-29 |
+| CPA-55 | RF-02.1 · partición válida: consulta con enlace válido | Orden abierta en el taller; enlace enviado por correo ficticio. | Abrir el enlace desde un celular, sin instalar aplicaciones, mientras el vehículo está en el taller. | Se muestra el estado de la orden y el progreso; no se pide registro ni contraseña. El comportamiento del enlace en casos no previstos depende de H-05. | RF-02.1, RN-01, HU-02, HU-28 |
+| CPA-56 | RF-02.1 · flujo válido de autorización de cotización | Cotización emitida dentro de sus 5 días naturales de vigencia (RN-11); código 2FA vigente enviado al correo de prueba. | Presionar «Autorizar», capturar el código 2FA vigente y confirmar. | Se guardan IP, fecha y hora UTC, identificador de la orden, monto final y huella SHA-256; la orden cambia a «Autorizada» y se avisa al mecánico responsable. | RF-02.1, RF-06, RN-02, RNF-04, HU-02, HU-14 |
+| CPA-57 | RF-02.1 · envío por correo: flujo válido | Orden con cotización emitida; correo de prueba en dominio ficticio. | Disparar el aviso de cotización y abrir el correo recibido desde un celular. | El correo contiene el enlace; al abrirlo se muestra la cotización con mano de obra y refacciones, sin registro. | RF-02.1, RF-06, RNF-12, HU-02 |
+| CPA-58 | RF-03.1 · registro de cliente y vehículo: partición válida con VIN vacío | Cliente y vehículo ficticios que no existen; tipo de vehículo autorizado (RN-07). El formato de placa y VIN depende de H-06 y H-07. | Capturar nombre, teléfono, correo, placas, marca, modelo y año, dejando el VIN en blanco; guardar. | Se crea un registro de cliente y uno de vehículo; se guardan sin error y el VIN queda vacío. | RF-03.1, RN-07, HU-05, HU-06 |
+| CPA-59 | RF-03.1 · búsqueda por placas y actualización de datos | Registro del caso CPA-58. | Escribir los primeros caracteres de la placa; abrir el expediente, cambiar la marca y el año; guardar y volver a abrir. | La lista muestra solo las coincidencias y, sin coincidencias, queda vacía; los datos actualizados se muestran sin crear un registro nuevo (0 duplicados). Los campos editables dependen de H-08. | RF-03.1, HU-05 |
 
-Son 16 casos: la tarea pide al menos 10. Los pares CPA-49 y CPA-50 son de historias que la propuesta pasa a la
+Son 25 casos: 16 del plan original (CPA-35 a CPA-50) y 9 nuevos para los requisitos Must sin caso (CPA-51 a CPA-59),
+que también están en el Documento de Ingeniería. La tarea pide al menos 10. Los pares CPA-49 y CPA-50 son de historias que la propuesta pasa a la
 Fase 2; se dejan escritos para cuando se construyan.
