@@ -17,7 +17,7 @@ cotización con autorización del cliente por código de verificación, refaccio
 | Profesor(a) | Florentino Ruiz Aquino |
 | Equipo | B (5 integrantes) |
 | Cliente | Servicio Automotriz Hermanos Ruiz, S.A. de C.V. |
-| Entrega | Review 1 corregida · versión **v0.2.20** · 27/11/2026 |
+| Entrega | Review 1 corregida · versión **v0.2.21** · 27/11/2026 |
 
 ## Problema que resuelve
 
@@ -161,7 +161,7 @@ La evidencia de la última ejecución está en [`docs/pruebas/resultado-pruebas.
 | Review 1 (integración) | v0.2.20 | Documento completo con las correcciones integradas hasta v0.2.20 | `docs/entregas/IS1-Fase1-EquipoB-v0.2.20.pdf` y `docs/entregas/IS1-Fase1-EquipoB-v0.2.20.docx` |
 
 Cada corrección aumenta en uno el tercer dígito de la versión y tiene una etiqueta de Git con ese nombre.
-Versión vigente: **v0.2.20**.
+Versión vigente: **v0.2.21**.
 
 | Versión | Corrección de la Review 1 | Issue | PR |
 |---|---|---|---|
@@ -185,6 +185,7 @@ Versión vigente: **v0.2.20**.
 | v0.2.18 | B6 · Declaración de IA de cada integrante y minuta de la sesión interna (tercera parte) | #30 | #88 |
 | v0.2.19 | B10 · Campos del modelo y formatos de la Bitácora de Contingencia (implementación) | #81 | #88 |
 | v0.2.20 | B9 · Criterios de aceptación verificables | #94 | #95 |
+| v0.2.21 | Fidelidad · 22 pantallas de media fidelidad (W-00 a W-13) y fechas de revisión | #128 | #129 |
 
 ## Contenido del repositorio
 
