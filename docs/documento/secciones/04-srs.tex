@@ -1991,67 +1991,297 @@ entrega (HU-20 a HU-23; CU-04, CU-13). Elaboración propia}{docs/04-requisitos/w
 \subsection*{Casos de prueba en papel}\label{casos-de-prueba-en-papel}
 \addcontentsline{toc}{subsection}{Casos de prueba en papel}
 
-Esta subsección reúne 25 casos de prueba de caja negra. Los CPA-35 a CPA-50 se toman sin cambios del plan de pruebas v0.1 (P2-T6). Los CPA-51 a CPA-59 son nuevos y cubren los requisitos Must sin caso: RF-01, RF-02.1 y RF-03.1. Por prioridad, los requisitos Should, Could y no funcionales (RNF-01 a RNF-14) quedan sin caso en esta versión; RNF-07 no es un requisito, sino una restricción trasladada a 4.3.2, y su identificador no se reutiliza.
+Esta subsección reúne 25 casos de prueba de caja negra, escritos paso a paso. Los CPA-35 a CPA-50 se toman del plan de pruebas v0.1 (P2-T6) y los CPA-51 a CPA-59 son nuevos. Cada caso indica los requisitos que usa y el dato que necesita. Los datos son ficticios (RNF-05).
 
-Los datos son ficticios (RNF-05). Cuando una regla no está definida en el documento, el caso indica el dato pendiente con su número H-xx y no lo supone; los huecos se listan al final de la subsección.
+Cuando el SRS no define un dato, el caso no lo supone: verifica solo lo que el documento sí define y marca el hueco con su incidencia (H-01 a H-10, issues \#133 a \#142). Ninguna incidencia está resuelta todavía: cada una espera que el equipo de requisitos agregue el dato o adapte el caso. Por prioridad, los requisitos Should, Could y no funcionales (RNF-01 a RNF-14) quedan sin caso en esta versión.
 
-{\small
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.15}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.19}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.19}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.23}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.14}}@{}}
-\toprule\noalign{}
-\textbf{ID} & \textbf{Regla y técnica} & \textbf{Precondiciones y datos} & \textbf{Pasos} & \textbf{Resultado esperado} & \textbf{Trazabilidad} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-CPA-35 & RN-12 · límite inferior inválido & Recepción de la placa TST-001-A con checklist completo y 3 fotografías (frente, trasera, izquierda) & Confirmar la recepción & No se confirma; el sistema indica que falta la fotografía del costado derecho y la orden no se abre & RF-04, HU-01 \\
-CPA-36 & RN-12 · límite válido & Mismo vehículo, con las 4 fotografías & Confirmar la recepción & Se abre la orden en estado «Abierta» con folio y fecha y hora de recepción & RF-04, HU-01 \\
-CPA-37 & RN-04 · límite exacto & Orden en reparación con cotización autorizada de \$10,000.00; nueva cotización de \$11,000.00 (10\,\% exacto) & Emitir la nueva cotización & El trabajo no se detiene; la cotización queda «Autorizada» & RF-07, HU-16 \\
-CPA-38 & RN-04 · justo arriba del límite & Misma orden; nueva cotización de \$11,000.01 & Emitir la nueva cotización & La orden pasa a «EsperandoAutorizacionAdicional» y se pide código al cliente & RF-07, HU-16 \\
-CPA-39 & RN-11 · último día válido & Cotización emitida el lunes 02/11/2026 (vence el 07/11/2026); reloj en 07/11/2026 & El cliente abre el enlace y aprueba & Se permite aprobar & RF-06, HU-12 \\
-CPA-40 & RN-11 · primer día vencido & Misma cotización; reloj en 08/11/2026 & El cliente abre el enlace & La cotización aparece «Vencida» y no hay botón de aprobar & RF-06, HU-12 \\
-CPA-41 & RN-02 · dentro del plazo & Código enviado a las 10:00:00 & Capturar el código correcto a las 10:04:59 & Autorización «Confirmada» & RF-06, HU-14 \\
-CPA-42 & RN-02 · fuera del plazo & Código enviado a las 10:00:00 & Capturar el código correcto a las 10:05:01 & Mensaje «El código expiró (5 minutos); solicita uno nuevo»; no se autoriza & RF-06, HU-14 \\
-CPA-43 & RN-02 · partición inválida & Código vigente de 6 dígitos & Capturar 5 dígitos (\texttt{12345}) & No se autoriza y se avisa que el código no es válido & RF-06, HU-14 \\
-CPA-44 & RN-05 · última bahía libre & Bahías 1, 2 y 3 ocupadas; bahía 4 libre & Asignar una orden nueva & Se asigna a la bahía 4 & RF-05, HU-08 \\
-CPA-45 & RN-05 · sin bahías & Las 4 bahías ocupadas & Intentar asignar una orden nueva & Alerta «Sin bahías disponibles»; la orden queda «EnEsperaDeBahia» & RF-05, HU-07 \\
-CPA-46 & Kilometraje · partición inválida & Recepción con kilometraje \texttt{-1} & Guardar la recepción & Se rechaza el dato y no se guarda & RF-04, HU-01 \\
-CPA-47 & Kilometraje · límite válido & Recepción con kilometraje \texttt{0} (vehículo nuevo) & Guardar la recepción & Se guarda & RF-04, HU-01 \\
-CPA-48 & RN-07 · particiones del tipo de vehículo & Alta de un vehículo & Abrir el selector de tipo & Solo aparecen Automóvil, Motocicleta y Camioneta & RF-03.1, HU-06 \\
-CPA-49 & RN-10 · saldo mínimo pendiente & Orden de un cliente particular con saldo de \$0.01 & Registrar la entrega & Se bloquea la entrega y se muestra el saldo & RF-10, HU-21 \\
-CPA-50 & RN-10 · saldo en cero & Misma orden con saldo de \$0.00 & Registrar la entrega & Se registra la entrega y se cierra la orden & RF-10, HU-21, HU-23 \\
-CPA-51 & RF-01 · partición válida: credenciales de cada rol & Un usuario ficticio por rol (Gerente, Recepcionista, Jefe de Mecánicos y Encargado de Almacén), dado de alta por el Gerente (HU-27). Reglas de contraseña pendientes (H-03). & Iniciar sesión con las credenciales de cada rol y revisar los menús. & Se autentica cada rol y se muestran solo los menús que le corresponden. & RF-01, HU-27 \\
-CPA-52 & RF-01 · partición inválida: contraseña incorrecta & Usuario ficticio existente con rol Gerente. & Iniciar sesión con ese usuario y una contraseña distinta a la registrada. & No se concede acceso ni se muestra ningún menú. El mensaje de error (H-01) y el bloqueo por intentos fallidos (H-02) no están definidos. & RF-01, RNF-05, HU-27 \\
-CPA-53 & RF-01 · partición inválida: usuario inexistente & Usuario ficticio que no está dado de alta. & Iniciar sesión con ese usuario y cualquier contraseña. & No se concede acceso ni se muestra ningún menú. El mensaje de error depende de H-01. & RF-01, HU-27 \\
-CPA-54 & RF-01 · prueba de permisos: función fuera del rol & Sesión iniciada como Recepcionista. & Intentar abrir una ruta protegida: reportes gerenciales. & Se deniega el acceso y se muestra la pantalla de error por permisos insuficientes. La matriz de permisos por rol no está en el documento (H-04). & RF-01, RF-11, HU-27, HU-29 \\
-CPA-55 & RF-02.1 · partición válida: consulta con enlace válido & Orden abierta en el taller; enlace enviado por correo ficticio. & Abrir el enlace desde un celular, sin instalar aplicaciones, mientras el vehículo está en el taller. & Se muestra el estado de la orden y el progreso; no se pide registro ni contraseña. El comportamiento del enlace en casos no previstos depende de H-05. & RF-02.1, RN-01, HU-02, HU-28 \\
-CPA-56 & RF-02.1 · flujo válido de autorización de cotización & Cotización emitida dentro de sus 5 días naturales de vigencia (RN-11); código 2FA vigente enviado al correo de prueba. & Presionar «Autorizar», capturar el código 2FA vigente y confirmar. & Se guardan IP, fecha y hora UTC, identificador de la orden, monto final y huella SHA-256; la orden cambia a «Autorizada» y se avisa al mecánico responsable. & RF-02.1, RF-06, RN-02, RNF-04, HU-02, HU-14 \\
-CPA-57 & RF-02.1 · envío por correo: flujo válido & Orden con cotización emitida; correo de prueba en dominio ficticio. & Disparar el aviso de cotización y abrir el correo recibido desde un celular. & El correo contiene el enlace; al abrirlo se muestra la cotización con mano de obra y refacciones, sin registro. & RF-02.1, RF-06, RNF-12, HU-02 \\
-CPA-58 & RF-03.1 · registro de cliente y vehículo: partición válida con VIN vacío & Cliente y vehículo ficticios que no existen; tipo de vehículo autorizado (RN-07). El formato de placa y VIN depende de H-06 y H-07. & Capturar nombre, teléfono, correo, placas, marca, modelo y año, dejando el VIN en blanco; guardar. & Se crea un registro de cliente y uno de vehículo; se guardan sin error y el VIN queda vacío. & RF-03.1, RN-07, HU-05, HU-06 \\
-CPA-59 & RF-03.1 · búsqueda por placas y actualización de datos & Registro del caso CPA-58. & Escribir los primeros caracteres de la placa; abrir el expediente, cambiar la marca y el año; guardar y volver a abrir. & La lista muestra solo las coincidencias y, sin coincidencias, queda vacía; los datos actualizados se muestran sin crear un registro nuevo (0 duplicados). Los campos editables dependen de H-08. & RF-03.1, HU-05 \\
-\end{longtable}
-}
-}
+\paragraph{CPA-35 · RN-12 · límite inferior inválido}
+\textbf{Requisitos:} RF-04, HU-01, RN-12.\
+\textbf{Precondiciones:} Placa \texttt{TST-001-A} ficticia, sin orden abierta. Vehículo con checklist completo.\
+\textbf{Datos y tipo de caracteres:} Placa \texttt{TST-001-A} (letras mayúsculas, dígitos y guion; patrón pendiente de H-07 (\#139)). Fotografías: frente, trasera y costado izquierdo. Sin fotografía del costado derecho.
+\begin{enumerate}
+\item Abrir el navegador y escribir \texttt{https://taller-ruiz.local/recepcion}. \emph{Resultado:} Se muestra la recepción del vehículo (W-01).
+\item Escribir la placa en «Buscar cliente / placas» y elegir el vehículo. \emph{Resultado:} Se carga el vehículo ficticio.
+\item Marcar el checklist completo y adjuntar tres fotografías (frente, trasera, costado izquierdo). \emph{Resultado:} Quedan 3 de 4 fotografías.
+\item Presionar «Abrir orden». \emph{Resultado:} La orden no se abre. El sistema indica que falta la fotografía del costado derecho.
+\end{enumerate}
+\textbf{Resultado esperado:} No se confirma la recepción y la orden no se abre (RN-12).
 
-\paragraph{Huecos detectados al redactar los casos.}
+\paragraph{CPA-36 · RN-12 · límite válido}
+\textbf{Requisitos:} RF-04, HU-01, RN-12.\
+\textbf{Precondiciones:} Mismo vehículo de CPA-35, sin orden abierta.\
+\textbf{Datos y tipo de caracteres:} Placa \texttt{TST-001-A}. Cuatro fotografías: frente, trasera, costado izquierdo y costado derecho.
+\begin{enumerate}
+\item Abrir el navegador y escribir \texttt{https://taller-ruiz.local/recepcion}. \emph{Resultado:} Se muestra W-01.
+\item Buscar la placa \texttt{TST-001-A} y elegir el vehículo. \emph{Resultado:} Se carga el vehículo.
+\item Marcar el checklist completo y adjuntar las cuatro fotografías. \emph{Resultado:} Quedan 4 de 4 fotografías.
+\item Presionar «Abrir orden». \emph{Resultado:} Se abre la orden con folio, fecha y hora de recepción.
+\end{enumerate}
+\textbf{Resultado esperado:} La orden se abre en estado «Abierta» con folio y fecha y hora de recepción.
 
-Lista de datos que el documento no define. Ninguno se resolvió en esta subsección.
+\paragraph{CPA-37 · RN-04 · límite exacto (10 \%)}
+\textbf{Requisitos:} RF-07, HU-16, RN-04.\
+\textbf{Precondiciones:} Orden en reparación con cotización autorizada de \$10,000.00 (dato ficticio).\
+\textbf{Datos y tipo de caracteres:} Concepto adicional de \$1,000.00 (solo dígitos y punto decimal). Esto es exactamente 10 \% del monto autorizado.
+\begin{enumerate}
+\item Abrir el navegador y escribir \texttt{https://taller-ruiz.local/ordenes}. \emph{Resultado:} Se muestra la lista de órdenes abiertas (W-06A).
+\item Buscar la orden por su folio ficticio. \emph{Resultado:} Se abre el expediente de la orden.
+\item Agregar un concepto de refacción por \$1,000.00. \emph{Resultado:} El total sube a \$11,000.00.
+\item Emitir la nueva cotización en \texttt{https://taller-ruiz.local/cotizacion}. \emph{Resultado:} La cotización se emite sin pedir nueva autorización.
+\end{enumerate}
+\textbf{Resultado esperado:} El trabajo no se detiene y la cotización queda autorizada (RF-07 pide autorización solo si supera 10 \%).
+
+\paragraph{CPA-38 · RN-04 · justo arriba del límite}
+\textbf{Requisitos:} RF-07, HU-16, RN-04.\
+\textbf{Precondiciones:} La misma orden de CPA-37, con la cotización autorizada de \$10,000.00.\
+\textbf{Datos y tipo de caracteres:} Concepto adicional de \$1,000.01 (dígitos y punto decimal). Esto supera 10 \% en un centavo.
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/ordenes} y buscar la orden por folio. \emph{Resultado:} Se abre el expediente.
+\item Agregar un concepto de refacción por \$1,000.01. \emph{Resultado:} El total llega a \$11,000.01.
+\item Emitir la nueva cotización. \emph{Resultado:} El sistema bloquea el avance del trabajo y pide nueva autorización con código.
+\end{enumerate}
+\textbf{Resultado esperado:} La orden pasa a \texttt{EsperandoAutorizacionAdicional} y se pide código al cliente (RF-07). El nombre del estado no está en el SRS: ver H-10 (\#142).
+
+\paragraph{CPA-39 · RN-11 · último día válido}
+\textbf{Requisitos:} RF-06, HU-12, RN-11.\
+\textbf{Precondiciones:} Cotización emitida el lunes 02/11/2026. Vence el 07/11/2026 (5 días naturales). Fecha del ambiente de prueba: 07/11/2026.\
+\textbf{Datos y tipo de caracteres:} Enlace del cliente (dominio ficticio). Código 2FA de 6 dígitos vigente.
+\begin{enumerate}
+\item Abrir en un celular el enlace enviado al correo ficticio. \emph{Resultado:} Se muestra el portal del cliente con la cotización (W-04).
+\item Presionar «Autorizar». \emph{Resultado:} Se solicita el código de verificación.
+\item Capturar el código 2FA vigente y presionar «Confirmar código». \emph{Resultado:} La cotización se aprueba.
+\end{enumerate}
+\textbf{Resultado esperado:} Se permite aprobar la cotización (RN-11: vigencia de 5 días naturales).
+
+\paragraph{CPA-40 · RN-11 · primer día vencido}
+\textbf{Requisitos:} RF-06, HU-12, RN-11.\
+\textbf{Precondiciones:} La misma cotización de CPA-39. Fecha del ambiente de prueba: 08/11/2026.\
+\textbf{Datos y tipo de caracteres:} Enlace del cliente (dominio ficticio).
+\begin{enumerate}
+\item Abrir en un celular el enlace enviado al correo ficticio. \emph{Resultado:} Se muestra el portal con la cotización.
+\item Revisar la cotización y los botones de la pantalla. \emph{Resultado:} No aparece el botón «Autorizar».
+\end{enumerate}
+\textbf{Resultado esperado:} La cotización se muestra como vencida y no se puede aprobar (RN-11). El nombre del estado «Vencida» no está en el SRS: ver H-10 (\#142).
+
+\paragraph{CPA-41 · RN-02 · dentro del plazo de 5 minutos}
+\textbf{Requisitos:} RF-06, HU-14, RN-02.\
+\textbf{Precondiciones:} Cotización vigente. Código de 6 dígitos enviado al correo ficticio a las 10:00:00.\
+\textbf{Datos y tipo de caracteres:} Código de 6 dígitos numéricos (solo dígitos).
+\begin{enumerate}
+\item Abrir el enlace del cliente en un celular. \emph{Resultado:} Se muestra el portal (W-04).
+\item Presionar «Autorizar». \emph{Resultado:} Se muestra el campo de código de 6 dígitos.
+\item A las 10:04:59 capturar el código correcto y presionar «Confirmar código». \emph{Resultado:} El sistema acepta el código.
+\end{enumerate}
+\textbf{Resultado esperado:} La autorización queda registrada (RN-02: código vigente 5 minutos).
+
+\paragraph{CPA-42 · RN-02 · fuera del plazo de 5 minutos}
+\textbf{Requisitos:} RF-06, HU-14, RN-02.\
+\textbf{Precondiciones:} Código de 6 dígitos enviado al correo ficticio a las 10:00:00.\
+\textbf{Datos y tipo de caracteres:} Código correcto de 6 dígitos numéricos.
+\begin{enumerate}
+\item Abrir el enlace del cliente y presionar «Autorizar». \emph{Resultado:} Se muestra el campo de código.
+\item A las 10:05:01 capturar el código correcto y presionar «Confirmar código». \emph{Resultado:} El sistema rechaza el código.
+\end{enumerate}
+\textbf{Resultado esperado:} No se autoriza. El sistema indica que el código expiró y que hay que solicitar uno nuevo (RN-02). El texto exacto del mensaje no está en el SRS; el caso solo verifica el rechazo.
+
+\paragraph{CPA-43 · RN-02 · partición inválida: código incompleto}
+\textbf{Requisitos:} RF-06, HU-14, RN-02.\
+\textbf{Precondiciones:} Código vigente de 6 dígitos enviado al correo ficticio.\
+\textbf{Datos y tipo de caracteres:} Código de 5 dígitos numéricos: \texttt{12345}.
+\begin{enumerate}
+\item Abrir el enlace del cliente y presionar «Autorizar». \emph{Resultado:} Se muestra el campo de código.
+\item Capturar \texttt{12345} y presionar «Confirmar código». \emph{Resultado:} El sistema no acepta el código.
+\end{enumerate}
+\textbf{Resultado esperado:} No se autoriza y el sistema avisa que el código no es válido (RN-02 exige 6 dígitos).
+
+\paragraph{CPA-44 · RN-05 · última bahía libre}
+\textbf{Requisitos:} RF-05, HU-08, RN-05.\
+\textbf{Precondiciones:} Bahías 1, 2 y 3 ocupadas; bahía 4 libre (datos ficticios).\
+\textbf{Datos y tipo de caracteres:} Orden nueva con placa ficticia \texttt{TST-002-B} y mecánico responsable ficticio.
+\begin{enumerate}
+\item Abrir el navegador y escribir \texttt{https://taller-ruiz.local/taller/bahias}. \emph{Resultado:} Se muestran las bahías 1 a 3 como ocupadas y la 4 como libre (W-02).
+\item Abrir una orden nueva con la placa \texttt{TST-002-B}. \emph{Resultado:} La orden se crea sin bahía asignada.
+\item Asignar la orden a una bahía y elegir el mecánico responsable. \emph{Resultado:} Se ofrece la bahía 4.
+\item Confirmar la asignación. \emph{Resultado:} La orden queda en la bahía 4.
+\end{enumerate}
+\textbf{Resultado esperado:} La orden se asigna a la bahía 4 y la bahía pasa a ocupada (RN-05).
+
+\paragraph{CPA-45 · RN-05 · sin bahías}
+\textbf{Requisitos:} RF-05, HU-07, RN-05.\
+\textbf{Precondiciones:} Las cuatro bahías ocupadas (datos ficticios).\
+\textbf{Datos y tipo de caracteres:} Orden nueva con placa ficticia \texttt{TST-003-C}.
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/recepcion}. \emph{Resultado:} Se muestra el aviso «Sin bahías disponibles» (W-01).
+\item Intentar asignar la orden nueva a una bahía. \emph{Resultado:} No hay bahía disponible para elegir.
+\end{enumerate}
+\textbf{Resultado esperado:} Se muestra la alerta «Sin bahías disponibles» y la orden queda en espera (RN-05). El nombre del estado \texttt{EnEsperaDeBahia} no está en el SRS: ver H-10 (\#142).
+
+\paragraph{CPA-46 · Kilometraje · partición inválida}
+\textbf{Requisitos:} RF-04, HU-01.\
+\textbf{Precondiciones:} Recepción de un vehículo ficticio con checklist y fotografías completos.\
+\textbf{Datos y tipo de caracteres:} Kilometraje \texttt{-1} (signo menos y dígito). El rango válido no está definido (H-09 (\#141)).
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/recepcion} y elegir el vehículo ficticio. \emph{Resultado:} Se carga la recepción.
+\item Capturar \texttt{-1} en el campo de kilometraje. \emph{Resultado:} Campo de kilometraje con valor negativo.
+\item Presionar «Abrir orden». \emph{Resultado:} No se sabe todavía si el sistema lo rechaza (H-09 (\#141)).
+\end{enumerate}
+\textbf{Resultado esperado:} No se verifica: RF-04 no define si un kilometraje negativo se rechaza. Pendiente de H-09 (\#141) (ver \#141).
+
+\paragraph{CPA-47 · Kilometraje · límite inferior válido}
+\textbf{Requisitos:} RF-04, HU-01.\
+\textbf{Precondiciones:} Recepción de un vehículo ficticio nuevo, con checklist y fotografías completos.\
+\textbf{Datos y tipo de caracteres:} Kilometraje \texttt{0} (solo dígito cero).
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/recepcion} y elegir el vehículo ficticio. \emph{Resultado:} Se carga la recepción.
+\item Capturar \texttt{0} en el campo de kilometraje y presionar «Abrir orden». \emph{Resultado:} Se muestra el resultado de guardar.
+\end{enumerate}
+\textbf{Resultado esperado:} Pendiente de H-09 (\#141) (ver \#141): solo se verifica que se guarda si el SRS confirma que cero es válido.
+
+\paragraph{CPA-48 · RN-07 · particiones del tipo de vehículo}
+\textbf{Requisitos:} RF-03.1, HU-06, RN-07.\
+\textbf{Precondiciones:} Usuario de recepción con sesión iniciada.\
+\textbf{Datos y tipo de caracteres:} Ninguno. Se revisa la lista del selector de tipo.
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/recepcion} e iniciar el alta de un vehículo ficticio. \emph{Resultado:} Se muestra el formulario de alta.
+\item Abrir el selector de tipo de vehículo. \emph{Resultado:} Se muestra la lista de tipos.
+\end{enumerate}
+\textbf{Resultado esperado:} La lista muestra solo Automóvil, Motocicleta y Camioneta (RN-07). La regla de 3 toneladas de RN-07 no se puede revisar desde la lista.
+
+\paragraph{CPA-49 · RN-10 · saldo mínimo pendiente}
+\textbf{Requisitos:} RF-10, HU-21, RN-10.\
+\textbf{Precondiciones:} Orden de un cliente particular con saldo de \$0.01 (dato ficticio).\
+\textbf{Datos y tipo de caracteres:} Folio ficticio \texttt{OS-2026-0010}.
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/cobro-entrega/OS-2026-0010}. \emph{Resultado:} Se muestra el cobro con el saldo pendiente (W-06B).
+\item Revisar el saldo y el botón de entrega. \emph{Resultado:} Saldo: \$0.01. El botón «Entregar vehículo» está bloqueado.
+\item Presionar «Entregar vehículo». \emph{Resultado:} No ocurre la entrega.
+\end{enumerate}
+\textbf{Resultado esperado:} Se bloquea la entrega y se muestra el saldo pendiente (RF-10, RN-10).
+
+\paragraph{CPA-50 · RN-10 · saldo en cero}
+\textbf{Requisitos:} RF-10, HU-21, HU-23, RN-10.\
+\textbf{Precondiciones:} Misma orden de CPA-49, con el saldo pagado en su totalidad.\
+\textbf{Datos y tipo de caracteres:} Folio ficticio \texttt{OS-2026-0010}.
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/cobro-entrega/OS-2026-0010}. \emph{Resultado:} Se muestra el cobro (W-06B).
+\item Revisar que el saldo sea \$0.00. \emph{Resultado:} El botón «Entregar vehículo» está disponible.
+\item Presionar «Entregar vehículo». \emph{Resultado:} Se registra la entrega.
+\end{enumerate}
+\textbf{Resultado esperado:} Se registra la entrega y se cierra la orden (RF-10, HU-23).
+
+\paragraph{CPA-51 · RF-01 · partición válida: credenciales de cada rol}
+\textbf{Requisitos:} RF-01, HU-27 (RNF-05 para el manejo de datos).\
+\textbf{Precondiciones:} Cuatro usuarios ficticios, uno por rol (Gerente, Recepcionista, Jefe de Mecánicos y Encargado de Almacén), dados de alta por el Gerente (HU-27).\
+\textbf{Datos y tipo de caracteres:} Usuario o correo ficticio (letras, dígitos, arroba y punto). Contraseña de prueba: su formato no está definido (H-03 (\#135)).
+\begin{enumerate}
+\item Abrir el navegador y escribir \texttt{https://taller-ruiz.local/login}. \emph{Resultado:} Se muestra el inicio de sesión (W-00).
+\item Capturar el usuario del rol y su contraseña de prueba, con «ROL» en auto-redirección. \emph{Resultado:} Los campos aceptan el texto.
+\item Presionar «Iniciar sesión». \emph{Resultado:} Se abre el panel del rol.
+\item Revisar los menús visibles. Cerrar sesión y repetir con los otros tres roles. \emph{Resultado:} Cada rol entra a su panel.
+\end{enumerate}
+\textbf{Resultado esperado:} Cada rol se autentica y entra a su panel. Que vea solo sus menús no se puede confirmar hasta resolver H-04 (\#136) (ver \#136). Las reglas de contraseña quedan pendientes de H-03 (\#135) (ver \#135).
+
+\paragraph{CPA-52 · RF-01 · partición inválida: contraseña incorrecta}
+\textbf{Requisitos:} RF-01, RNF-05, HU-27.\
+\textbf{Precondiciones:} Usuario ficticio existente con rol Gerente.\
+\textbf{Datos y tipo de caracteres:} Usuario ficticio. Contraseña distinta a la registrada (texto de prueba).
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/login}. \emph{Resultado:} Se muestra W-00.
+\item Capturar el usuario y la contraseña incorrecta, y presionar «Iniciar sesión». \emph{Resultado:} El sistema no abre ningún panel.
+\end{enumerate}
+\textbf{Resultado esperado:} No se concede acceso y no se muestra ningún menú (RF-01). El mensaje de error (H-01 (\#133), \#133) y el bloqueo por intentos fallidos (H-02 (\#134), \#134) no están definidos y no se verifican.
+
+\paragraph{CPA-53 · RF-01 · partición inválida: usuario inexistente}
+\textbf{Requisitos:} RF-01, HU-27.\
+\textbf{Precondiciones:} El usuario ficticio no está dado de alta.\
+\textbf{Datos y tipo de caracteres:} Usuario ficticio inexistente y cualquier contraseña de prueba.
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/login}. \emph{Resultado:} Se muestra W-00.
+\item Capturar el usuario inexistente y cualquier contraseña, y presionar «Iniciar sesión». \emph{Resultado:} El sistema no abre ningún panel.
+\end{enumerate}
+\textbf{Resultado esperado:} No se concede acceso y no se muestra ningún menú (RF-01). El texto del mensaje depende de H-01 (\#133) (\#133).
+
+\paragraph{CPA-54 · RF-01 · prueba de permisos: función fuera del rol}
+\textbf{Requisitos:} RF-01, RF-11, HU-27, HU-29.\
+\textbf{Precondiciones:} Sesión iniciada como Recepcionista (usuario ficticio).\
+\textbf{Datos y tipo de caracteres:} Ruta protegida \texttt{https://taller-ruiz.local/reportes}.
+\begin{enumerate}
+\item Con la sesión de Recepcionista abierta, escribir \texttt{https://taller-ruiz.local/reportes} en la barra del navegador. \emph{Resultado:} El sistema no muestra los reportes gerenciales.
+\item Revisar la pantalla que aparece. \emph{Resultado:} Se muestra una pantalla de error o de permisos insuficientes.
+\end{enumerate}
+\textbf{Resultado esperado:} No se muestran los reportes gerenciales (RF-11 es solo para el gerente). La matriz de permisos por rol no está en el documento (H-04 (\#136), \#136), así que el mensaje exacto no se verifica.
+
+\paragraph{CPA-55 · RF-02.1 · consulta con enlace válido}
+\textbf{Requisitos:} RF-02.1, RN-01, HU-02, HU-28.\
+\textbf{Precondiciones:} Orden abierta en el taller. Enlace enviado por correo ficticio.\
+\textbf{Datos y tipo de caracteres:} Enlace con token ficticio \texttt{https://taller-ruiz.local/portal/[token]}.
+\begin{enumerate}
+\item En un celular, abrir el enlace desde el correo ficticio, sin instalar ninguna aplicación. \emph{Resultado:} Se muestra el portal del cliente (W-04).
+\item Revisar el estado y el progreso del vehículo. \emph{Resultado:} Se ve el progreso: recibido, diagnóstico, cotización, reparación y listo.
+\item Revisar si la pantalla pide registro o contraseña. \emph{Resultado:} No pide registro ni contraseña.
+\end{enumerate}
+\textbf{Resultado esperado:} El cliente ve el estado sin registrarse (RF-02.1, HU-28). Qué pasa si la orden se cancela o no se entrega depende de H-05 (\#137) (\#137).
+
+\paragraph{CPA-56 · RF-02.1 · flujo válido de autorización de cotización}
+\textbf{Requisitos:} RF-02.1, RF-06, RN-02, RNF-04, HU-02, HU-14.\
+\textbf{Precondiciones:} Cotización emitida dentro de sus 5 días naturales (RN-11). Código 2FA vigente enviado al correo ficticio.\
+\textbf{Datos y tipo de caracteres:} Código 2FA de 6 dígitos numéricos.
+\begin{enumerate}
+\item Abrir el enlace del cliente en un celular. \emph{Resultado:} Se muestra el portal (W-04).
+\item Presionar «Autorizar». \emph{Resultado:} Se solicita el código de 6 dígitos.
+\item Capturar el código vigente y presionar «Confirmar código». \emph{Resultado:} El sistema acepta el código.
+\end{enumerate}
+\textbf{Resultado esperado:} Se guardan IP, fecha y hora UTC, identificador de la orden, monto final y huella SHA-256 (RNF-04). La orden pasa a autorizada y se avisa al mecánico responsable (RN-02).
+
+\paragraph{CPA-57 · RF-02.1 · envío por correo: flujo válido}
+\textbf{Requisitos:} RF-02.1, RF-06, RNF-12, HU-02.\
+\textbf{Precondiciones:} Orden con cotización emitida. Correo ficticio en dominio ficticio.\
+\textbf{Datos y tipo de caracteres:} Correo ficticio. Ningún dato real.
+\begin{enumerate}
+\item En \texttt{https://taller-ruiz.local/cotizacion}, presionar «Enviar al cliente». \emph{Resultado:} Se dispara el aviso de cotización (W-03).
+\item Abrir el correo ficticio en un celular y presionar el enlace. \emph{Resultado:} Se abre el portal del cliente.
+\item Revisar la cotización. \emph{Resultado:} Se ven mano de obra y refacciones, sin pedir registro.
+\end{enumerate}
+\textbf{Resultado esperado:} El correo contiene el enlace y, al abrirlo, se muestra la cotización sin registro (RF-02.1, RF-06).
+
+\paragraph{CPA-58 · RF-03.1 · registro de cliente y vehículo con VIN vacío}
+\textbf{Requisitos:} RF-03.1, RN-07, HU-05, HU-06.\
+\textbf{Precondiciones:} Cliente y vehículo ficticios que no existen. Tipo de vehículo autorizado (RN-07).\
+\textbf{Datos y tipo de caracteres:} Nombre (letras y espacios); teléfono (dígitos); correo ficticio; placas \texttt{TST-003-C} (formato pendiente de H-07 (\#139)); marca y modelo (texto); año (número de 4 dígitos); VIN vacío (formato pendiente de H-06 (\#138)).
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/recepcion} y buscar al cliente ficticio. \emph{Resultado:} No hay coincidencias.
+\item Registrar el cliente con nombre, teléfono y correo ficticios. Guardar. \emph{Resultado:} Se crea el registro de cliente.
+\item Registrar el vehículo con tipo Automóvil, placas, marca, modelo y año. Dejar el VIN en blanco. Guardar. \emph{Resultado:} Se crea el registro de vehículo sin error.
+\end{enumerate}
+\textbf{Resultado esperado:} Se crean el cliente y el vehículo, y el VIN queda vacío (RF-03.1 lo marca como opcional). El formato de placas y del VIN depende de H-07 (\#139) (\#139) y H-06 (\#138) (\#138).
+
+\paragraph{CPA-59 · RF-03.1 · búsqueda por placas y actualización de datos}
+\textbf{Requisitos:} RF-03.1, HU-05.\
+\textbf{Precondiciones:} Registro del caso CPA-58.\
+\textbf{Datos y tipo de caracteres:} Inicio de la placa \texttt{TST-00} (letras y dígitos). Marca y año nuevos (texto y número).
+\begin{enumerate}
+\item Abrir \texttt{https://taller-ruiz.local/recepcion} y escribir \texttt{TST-00} en «Buscar cliente / placas». \emph{Resultado:} La lista muestra solo las coincidencias.
+\item Abrir el expediente del vehículo, cambiar la marca y el año y guardar. \emph{Resultado:} Se guardan los cambios.
+\item Cerrar el expediente, volver a buscar y abrirlo. \emph{Resultado:} Se ven los datos actualizados.
+\item Buscar una placa que no existe, por ejemplo \texttt{ZZZ-999}. \emph{Resultado:} La lista queda vacía.
+\end{enumerate}
+\textbf{Resultado esperado:} La búsqueda muestra solo coincidencias; sin coincidencias queda vacía. Los datos se actualizan sin crear un registro nuevo (0 duplicados). Los campos editables dependen de H-08 (\#140) (\#140).
+
+\paragraph{Incidencias abiertas por datos no definidos.}
+
+Cada incidencia es un issue con la etiqueta \texttt{requisitos}, abierto por QA Lead y ligado a los casos del issue \#132.
 
 \begin{itemize}
-\item \textbf{H-01.} Mensaje de error ante contraseña incorrecta o usuario inexistente. HU-27 solo define el caso válido (CPA-52, CPA-53).
-\item \textbf{H-02.} Número de intentos fallidos que bloquean la cuenta y duración del bloqueo (CPA-52).
-\item \textbf{H-03.} Requisitos de la contraseña: «credenciales seguras» (RF-01) no define longitud ni complejidad (CPA-51).
-\item \textbf{H-04.} HU-27 remite a «4.8 (control de acceso por rol)», pero el documento no tiene las secciones 4.8 ni 4.9 (sus figuras están en 4.10) ni una matriz de permisos por rol (CPA-54).
-\item \textbf{H-05.} Duración del enlace si la orden se cancela o no llega a entregarse. RN-01 solo define la expiración al entregar y saldar (CPA-55).
-\item \textbf{H-06.} Formato del VIN: longitud y caracteres válidos (CPA-58).
-\item \textbf{H-07.} Formato de las placas. RN-07 clasifica el tipo de vehículo, pero no define el patrón de la placa (CPA-58).
-\item \textbf{H-08.} Campos actualizables de cliente y vehículo, y si se guarda historial de cambios (CPA-59).
+\item \textbf{H-01 (\#133).} Mensaje de error ante contraseña incorrecta o usuario inexistente. RF-01 y HU-27 solo definen el caso válido. Casos: CPA-52, CPA-53.
+\item \textbf{H-02 (\#134).} Número de intentos fallidos que bloquean la cuenta y duración del bloqueo. Casos: CPA-52.
+\item \textbf{H-03 (\#135).} Requisitos de la contraseña: «credenciales seguras» (RF-01) no define longitud ni tipos de caracteres. Casos: CPA-51.
+\item \textbf{H-04 (\#136).} HU-27 remite a «4.8 (control de acceso por rol)», pero esa sección no existe en el documento, y no hay matriz de permisos por rol. Casos: CPA-51, CPA-54.
+\item \textbf{H-05 (\#137).} Vigencia del enlace si la orden se cancela o no llega a entregarse. RN-01 solo define la expiración al entregar y saldar. Casos: CPA-55.
+\item \textbf{H-06 (\#138).} Formato del VIN: longitud y caracteres válidos. RF-03.1 lo marca como opcional, pero no lo define. Casos: CPA-58.
+\item \textbf{H-07 (\#139).} Formato de las placas. RN-07 clasifica el tipo de vehículo, pero no define el patrón de la placa. Casos: CPA-58, CPA-59.
+\item \textbf{H-08 (\#140).} Campos actualizables de cliente y vehículo, y si se guarda historial de cambios. Casos: CPA-59.
+\item \textbf{H-09 (\#141).} Rango válido del kilometraje. RF-04 no dice si cero, negativo o un máximo son válidos. Casos: CPA-46, CPA-47.
+\item \textbf{H-10 (\#142).} Nombres de estado que solo aparecen en los casos: \texttt{EsperandoAutorizacionAdicional}, \texttt{EnEsperaDeBahia} y «Vencida». No están en RF, HU ni RN. Casos: CPA-38, CPA-40, CPA-45.
 \end{itemize}
 
 \subsection{4.11 Prototipos de media fidelidad}\label{prototipos-media-fidelidad}
