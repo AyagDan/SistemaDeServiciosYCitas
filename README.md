@@ -44,9 +44,9 @@ autorización, cobro y entrega) para que cada paso quede registrado y consultabl
 | Integrante | Matrícula | GitHub | Rol |
 |---|---|---|---|
 | Ángel Yael Avendaño Guzmán | 0224170023 | AyagDan | Product Owner |
-| Abdías Daniel Chávez Cruz | 0224170024 | AbdiasChavez | Scrum Master / Tech Lead |
+| Abdías Daniel Chávez Cruz | 0224170024 | AbdiasChavez | Scrum Master |
 | Dulce María Estudillo Rosado | 0224170028 | DulceRosado | QA Lead / Developer |
-| Isis Alhelí González Maldonado | 0224170030 | IsisAlheliGonzalezMaldonado | Developer |
+| Isis Alhelí González Maldonado | 0224170030 | IsisAlheliGonzalezMaldonado | Tech Lead / Developer |
 | Isis Yamilet Meléndez Hernández | 0224170037 | IsisMelendezHernandez | Developer |
 
 Cada historia o tarea se trabaja en su propia rama `tipo/número-descripción` (GitHub Flow); ver
